@@ -15,6 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->statefulApi();
 
+        // Exclude API routes from CSRF protection
+        $middleware->validateCsrfTokens(except: [
+            'api/*',
+        ]);
+
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
